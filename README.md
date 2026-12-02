@@ -14,7 +14,12 @@ Integrantes: Daris Mayorga, Daniella Rocha, Luis Aburto, Franklin Callejas
 8. `08_Optimizacion/01_CasoOptimizacion.sql`
 9. `09_Documentacion/` → **v2.0**
 
-## Requisitos
-SQL Server 2022/2025 (usa GENERATE_SERIES), SQL Server Agent activo, segunda instancia para el servidor enlazado.
-Rutas de backup/XEvents están para Linux/Docker (`/var/opt/mssql/...`); en Windows cambiar a `C:\...`.
-Cambiar credenciales de ejemplo y correo `TU_CORREO@gmail.com`.
+## Requisitos y notas de ejecución (Windows / SQL Server 2025)
+- SQL Server 2022/2025 (usa `GENERATE_SERIES`) y SQL Server Agent activo (`SQLAgent$MSSQLSERVER02`).
+- Las rutas de respaldo y Extended Events ya están configuradas para Windows (`C:\Program Files\Microsoft SQL Server\MSSQL17.MSSQLSERVER02\MSSQL\Backup\` y `...\Log\`).
+- `06_Automatizacion/01_DatabaseMail.sql`: configurado para `luisfoto87@gmail.com`; colocar una **Contraseña de Aplicación** de Google (16 caracteres) localmente antes de ejecutarlo (no subir contraseñas reales al repositorio).
+- `04_Interoperabilidad/02_NodoA_ServidorEnlazadoSinonimo.sql`: configurado para pruebas locales (`lpc:.\MSSQLSERVER02`); si se usa otro equipo o contenedor como Nodo B, ajustar `@datasrc` a `IP,puerto` con TCP/IP habilitado.
+
+## Flujo de trabajo en Git
+- Rama principal: `main` (etiquetas `v1.0` y `v2.0`).
+- Ramas por integrante (ej. `luis-aburto`) integradas a `main` mediante merge.
