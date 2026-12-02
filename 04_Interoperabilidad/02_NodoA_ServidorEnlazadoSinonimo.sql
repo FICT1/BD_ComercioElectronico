@@ -4,7 +4,7 @@ GO
 IF EXISTS (SELECT 1 FROM sys.servers WHERE name = N'NODO_B') EXEC sp_dropserver N'NODO_B', 'droplogins';
 EXEC sp_addlinkedserver
      @server = N'NODO_B', @srvproduct = N'', @provider = N'MSOLEDBSQL',
-     @datasrc = N'lpc:.\MSSQLSERVER02',                 -- <- Shared Memory local para probar (si usan otro PC/Docker como Nodo B, habilitar TCP/IP y poner su IP,puerto)
+     @datasrc = N'localhost,14331',                 -- <- Shared Memory local para probar (si usan otro PC/Docker como Nodo B, habilitar TCP/IP y poner su IP,puerto)
      @provstr = N'TrustServerCertificate=Yes;';        -- si falla el proveedor, probar MSOLEDBSQL19
 /* Configuración de autenticación: login SQL remoto de solo lectura */
 EXEC sp_addlinkedsrvlogin @rmtsrvname = N'NODO_B', @useself = N'False', @locallogin = NULL,

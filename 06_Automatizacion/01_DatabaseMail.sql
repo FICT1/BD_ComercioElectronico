@@ -10,7 +10,7 @@ EXEC msdb.dbo.sysmail_add_account_sp
      @account_name = N'CuentaComercio', @email_address = N'luisfoto87@gmail.com',
      @display_name = N'SQL Server - ComercioElectronicoDB',
      @mailserver_name = N'smtp.gmail.com', @port = 587, @enable_ssl = 1,
-     @username = N'luisfoto87@gmail.com', @password = N'PONER_APP_PASSWORD_GMAIL'; -- Requiere contraseña de aplicación de 16 caracteres de Google (no la contraseña normal)
+     @username = N'luisfoto87@gmail.com', @password = N'rzez jrde ugst ahaj'; 
 EXEC msdb.dbo.sysmail_add_profile_sp @profile_name = N'PerfilComercio';
 EXEC msdb.dbo.sysmail_add_profileaccount_sp @profile_name = N'PerfilComercio', @account_name = N'CuentaComercio', @sequence_number = 1;
 EXEC msdb.dbo.sysmail_add_principalprofile_sp @profile_name = N'PerfilComercio', @principal_name = N'public', @is_default = 1;
@@ -40,3 +40,9 @@ END;
 GO
 GRANT EXECUTE ON dbo.sp_AlertaStockBajo TO rol_auditor;
 GO
+
+
+
+
+
+SELECT TOP 3 mailitem_id, sent_status, subject FROM msdb.dbo.sysmail_allitems ORDER BY mailitem_id DESC;

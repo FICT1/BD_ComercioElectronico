@@ -9,13 +9,13 @@ EXECUTE AS USER = 'usr_operador';
     BEGIN CATCH SELECT 'DELETE Pedidos' AS Operacion, ERROR_MESSAGE() AS Resultado; END CATCH;
     BEGIN TRY SELECT TOP 1 * FROM dbo.AuditoriaPedidos; END TRY     -- DENEGADA
     BEGIN CATCH SELECT 'SELECT Auditoria' AS Operacion, ERROR_MESSAGE() AS Resultado; END CATCH;
-REVERT;
+REVERT; 
 
 PRINT '--- usr_auditor ---';
 EXECUTE AS USER = 'usr_auditor';
     SELECT TOP 3 * FROM dbo.AuditoriaPedidos;                       -- PERMITIDA
     BEGIN TRY SELECT TOP 1 * FROM dbo.Clientes; END TRY             -- DENEGADA
     BEGIN CATCH SELECT 'SELECT Clientes' AS Operacion, ERROR_MESSAGE() AS Resultado; END CATCH;
-    BEGIN TRY UPDATE dbo.Productos SET Precio = 1 WHERE ProductoID = 1; END TRY  -- DENEGADA
+    BEGIN TRY UPDATE dbo.Productos SET Precio = 1 WHERE 1 = 0; END TRY
     BEGIN CATCH SELECT 'UPDATE Productos' AS Operacion, ERROR_MESSAGE() AS Resultado; END CATCH;
 REVERT;

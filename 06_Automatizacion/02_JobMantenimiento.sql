@@ -12,7 +12,7 @@ EXEC dbo.sp_add_job @job_name = N'Job_Mantenimiento_Comercio', @enabled = 1,
 
 EXEC dbo.sp_add_jobstep @job_name = N'Job_Mantenimiento_Comercio', @step_id = 1, @step_name = N'Paso 1 - Respaldo completo',
      @subsystem = N'TSQL', @database_name = N'master',
-     @command = N'BACKUP DATABASE ComercioElectronicoDB TO DISK = N''C:\Program Files\Microsoft SQL Server\MSSQL17.MSSQLSERVER02\MSSQL\Backup\ComercioElectronicoDB_job.bak'' WITH INIT, CHECKSUM;',
+     @command = N'BACKUP DATABASE ComercioElectronicoDB TO DISK = N''C:\Program Files\Microsoft SQL Server\MSSQL17.MSSQLSERVER\MSSQL\Backup\ComercioElectronicoDB_job.bak'' WITH INIT, CHECKSUM;',
      @on_success_action = 3, @on_fail_action = 2;
 
 EXEC dbo.sp_add_jobstep @job_name = N'Job_Mantenimiento_Comercio', @step_id = 2, @step_name = N'Paso 2 - Cancelar pedidos vencidos',
